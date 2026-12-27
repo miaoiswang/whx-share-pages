@@ -65,6 +65,33 @@ h1 { font-size: clamp(30px, 4.05vw, 52px); letter-spacing: -.045em; margin: 17px
 .start { background: var(--ink); color: #fff; padding: 11px 23px; border-radius: 100px }
 .start span { color: #ffc760 }
 .start:hover { color: white; background: var(--accent) }
+.preparation { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw, 46px) }
+.preparation ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 5%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  color: #5b5651;
+  line-height: 1.7;
+}
+.preparation li { position: relative; padding-left: 34px }
+.preparation li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 23px;
+  line-height: 23px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 50%;
+  background: #ffecdd;
+  color: var(--accent);
+}
+.preparation strong { display: block; font-size: 17px; margin-bottom: 4px }
 .layout {
   display: grid;
   grid-template-columns: 20% minmax(0, 800px);
@@ -87,14 +114,14 @@ nav a {
 nav a::before { content: counter(chapter, decimal-leading-zero); margin-right: 13px; font: 600 13px/1.5 "Segoe UI", sans-serif; opacity: .78 }
 nav [aria-current] { background: #ffecdd; color: var(--accent); font-weight: 650 }
 article { min-width: 0; counter-reset: step; color: #47433e }
-section { counter-increment: step; padding-bottom: 52px }
+article section { counter-increment: step; padding-bottom: 52px }
 section + section { border-top: 1px solid var(--line); padding-top: 44px }
 h2, h3, b, strong { color: var(--ink) }
 h2 { display: flex; align-items: baseline; gap: 16px; font-size: clamp(25px, 2.3vw, 31px); line-height: 1.4; letter-spacing: -.025em; margin-bottom: 24px }
-h2::before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 1em/1 "Segoe UI", sans-serif; letter-spacing: -.04em }
+article h2::before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 1em/1 "Segoe UI", sans-serif; letter-spacing: -.04em }
 h3 { font-size: 21px; line-height: 1.5; margin: 36px 0 9px }
-article a { color: var(--accent); text-underline-offset: 4px; text-decoration: underline; text-decoration-color: #eab69a }
-article a:hover { text-decoration-color: currentColor }
+article a, .preparation a { color: var(--accent); text-underline-offset: 4px; text-decoration: underline; text-decoration-color: #eab69a }
+article a:hover, .preparation a:hover { text-decoration-color: currentColor }
 aside { background: #fff2df; padding: 18px 24px; font-size: 16px; border-radius: 14px }
 aside strong { display: block; color: #883b0b; margin-bottom: 3px }
 p + p { margin-top: 14px }
@@ -149,6 +176,7 @@ dialog::backdrop { background: #171513 }
 }
 @media (max-width: 800px) {
   :root { scroll-padding-top: 76px }
+  .preparation ul { grid-template-columns: 1fr; gap: 18px; font-size: 15px }
   .layout { display: block; padding-top: 0; border: 0 }
   nav { top: 0; background: var(--paper); z-index: 1; border-block: 1px solid var(--line); margin-inline: -5vw }
   nav strong { display: none }
@@ -177,7 +205,7 @@ dialog::backdrop { background: #171513 }
   h2 { font-size: 22px; gap: 9px; margin-bottom: 18px }
   h3 { font-size: 19px; margin-top: 26px }
   aside { font-size: 15px; padding: 14px 16px }
-  section { padding-bottom: 32px }
+  article section { padding-bottom: 32px }
   section + section { padding-top: 28px }
   .pair, .split { display: block }
   .pair figure, .split figure { width: min(100%, 320px); margin: 18px auto 0 }
