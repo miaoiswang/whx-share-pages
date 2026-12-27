@@ -1,5 +1,10 @@
 .banner {
-  background: #faefdd url(../../coast.webp) center 40% / cover no-repeat;
+  background-color: #fcf0db;
+  --fade: linear-gradient(90deg, #fcf0db, transparent 34%);
+  background-image: var(--fade), url(./clash-waves.webp);
+  background-repeat: no-repeat;
+  background-size: clamp(732px, 60vw, 876px) auto;
+  background-position: right 15%;
   padding: 22px 0 68px;
 }
 .banner .topline { margin-bottom: 14px; color: #324f63; font-size: 14px }
@@ -101,7 +106,7 @@
 .help dt { color: var(--ink); font-family: Consolas, monospace }
 .help dd { margin: 0 }
 @media (min-width: 801px) and (max-height: 805px) {
-  .banner { padding: 14px 0 50px; background-position: center 36% }
+  .banner { padding: 14px 0 50px; background-size: 660px auto }
   .banner .topline { margin-bottom: 5px }
   .banner h1 { font-size: 38px }
   .banner p { margin-top: 6px }
@@ -121,8 +126,7 @@
   .workspace { grid-template-columns: minmax(0, 1fr); margin-top: -22px }
   .banner {
     padding: 14px 0 48px;
-    background-image: linear-gradient(90deg,#fff1dbf0, #fff1dbcf 58%, transparent 82%), url(../../coast.webp);
-    background-position: 65% center;
+    background-size: 552px auto;
   }
   .banner .topline { margin-bottom: 8px }
   .banner p { font-size: 13px; gap: 4px; margin-top: 6px }
@@ -133,6 +137,17 @@
   .result { scroll-margin-top: 12px }
   .help dl { display: block }
   .help dt { margin-top: 8px }
+}
+@media (max-width: 620px) {
+  .banner {
+    --fade: linear-gradient(90deg, #fcf0db 54%, transparent 71%),
+            linear-gradient(#fcf0db, transparent 26%);
+    background-size: auto 90%;
+    /* 把原图 58.5% 处的猫脸定位到屏幕宽度的 82%。 */
+    background-position: center bottom, center bottom, calc(58.5% + 23.5vw) bottom;
+  }
+  .banner h1 { font-size: clamp(23px, 7.5vw, 34px) }
+  .banner p { max-width: 64%; text-wrap: balance }
 }
 @media (max-width: 440px) {
   .panel { padding: 16px }
