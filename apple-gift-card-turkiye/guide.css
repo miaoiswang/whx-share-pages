@@ -1,0 +1,186 @@
+:root {
+  --ink: #201e1b;
+  --gray: #67635e;
+  --line: #eae6e0;
+  --accent: #bf460d;
+  --orange: #f16a28;
+  --paper: #fffdfa;
+  scroll-padding-top: 32px;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.85 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+h1, h2, h3, p, figure, ol { margin: 0 }
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--accent) }
+:focus-visible { outline: 3px solid #2681dc; outline-offset: 4px }
+img { display: block; width: 100%; height: auto }
+button { cursor: pointer; border: 0; font: inherit; padding: 0; color: inherit; background: none }
+.wrap { width: min(1152px, 90%); margin-inline: auto }
+header, footer, .brand, .home, .byline, .actions, .actions a, .links, .viewer-bar { display: flex; align-items: center }
+header, footer { height: 78px; justify-content: space-between }
+header { border-bottom: 1px solid var(--line) }
+.brand { font: 750 21px/1 "Segoe UI", sans-serif; letter-spacing: -.6px; gap: 9px }
+.brand img { width: 36px }
+.home, footer { font-size: 15px; color: var(--gray) }
+.home { gap: 8px }
+.home span, .actions span { font-size: 1.3em; line-height: 1 }
+.hero {
+  padding-block: clamp(38px, 5vw, 74px);
+  display: grid;
+  grid-template-columns: 1fr 48%;
+  align-items: center;
+  gap: 4%;
+}
+.hero img { border-radius: 24px }
+.byline { gap: 10px; font-size: 14px; font-weight: 650 }
+.flag {
+  display: inline-flex;
+  align-items: center;
+  width: 27px;
+  height: 18px;
+  background: #e30a17;
+  color: white;
+  border-radius: 3px;
+  font: 8px/1 Arial, sans-serif;
+}
+.flag::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-left: 7px;
+  border-radius: 50%;
+  box-shadow: -2px 0 white;
+}
+time { color: var(--gray); font: 14px/1.1 "Segoe UI", sans-serif; padding-left: 13px; border-left: 1px solid #cec7be }
+h1 { font-size: clamp(30px, 4.05vw, 52px); letter-spacing: -.045em; margin: 17px 0; line-height: 1.24 }
+.intro { max-width: 28em; color: #5b5651; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.75 }
+.actions { gap: 26px; margin-top: 28px; font-size: 15px; font-weight: 600 }
+.actions a { gap: 10px }
+.start { background: var(--ink); color: #fff; padding: 11px 23px; border-radius: 100px }
+.start span { color: #ffc760 }
+.start:hover { color: white; background: var(--accent) }
+.layout {
+  display: grid;
+  grid-template-columns: 20% minmax(0, 800px);
+  column-gap: 7%;
+  border-top: 1px solid var(--line);
+  padding-top: 52px;
+  align-items: start;
+}
+nav { position: sticky; top: 35px }
+nav strong { display: block; font-size: 15px; margin: 0 0 16px 16px }
+nav ol { list-style: none; padding: 0; counter-reset: chapter }
+nav li { counter-increment: chapter }
+nav a {
+  display: block;
+  color: var(--gray);
+  padding: 10px 16px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+nav a::before { content: counter(chapter, decimal-leading-zero); margin-right: 13px; font: 600 13px/1.5 "Segoe UI", sans-serif; opacity: .78 }
+nav [aria-current] { background: #ffecdd; color: var(--accent); font-weight: 650 }
+article { min-width: 0; counter-reset: step; color: #47433e }
+section { counter-increment: step; padding-bottom: 52px }
+section + section { border-top: 1px solid var(--line); padding-top: 44px }
+h2, h3, b, strong { color: var(--ink) }
+h2 { display: flex; align-items: baseline; gap: 16px; font-size: clamp(25px, 2.3vw, 31px); line-height: 1.4; letter-spacing: -.025em; margin-bottom: 24px }
+h2::before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 1em/1 "Segoe UI", sans-serif; letter-spacing: -.04em }
+h3 { font-size: 21px; line-height: 1.5; margin: 36px 0 9px }
+article a { color: var(--accent); text-underline-offset: 4px; text-decoration: underline; text-decoration-color: #eab69a }
+article a:hover { text-decoration-color: currentColor }
+aside { background: #fff2df; padding: 18px 24px; font-size: 16px; border-radius: 14px }
+aside strong { display: block; color: #883b0b; margin-bottom: 3px }
+p + p { margin-top: 14px }
+figure { margin-top: 18px; min-width: 0 }
+figure + p, .split + p { margin-top: 32px }
+figure img { border-radius: 14px; border: 1px solid #e2ded9; background: white }
+figure button { position: relative; width: 100%; display: block; cursor: zoom-in }
+figure button::after {
+  position: absolute;
+  content: "+";
+  display: grid;
+  place-content: center;
+  right: 10px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  font: 22px/1 Arial, sans-serif;
+  border: 1px solid #0002;
+  color: #161616;
+  background: #fffffff2;
+  border-radius: 50%;
+  opacity: 0;
+}
+figure button:is(:hover, :focus-visible)::after { opacity: 1 }
+figcaption { font-size: 14px; color: var(--gray); margin-top: 10px; line-height: 1.75 }
+.pair, .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.split { grid-template-columns: 1fr 36%; align-items: start; gap: 6%; margin-top: 32px }
+.split h3, .split figure { margin-top: 0 }
+.receipt { max-width: 590px; margin-inline: auto }
+.steps { padding-left: 1.6em }
+.steps li { padding-left: 5px; margin-top: .6em }
+.steps li::marker { color: var(--accent); font-weight: bold }
+.links { flex-wrap: wrap; font-size: 15px; margin-top: 18px; gap: 8px 24px }
+footer { border-top: 1px solid var(--line) }
+html:has(dialog[open]) { overflow: hidden }
+dialog { padding: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #11100ff5; border: 0; color: white }
+dialog::backdrop { background: #171513 }
+.viewer-bar { height: 66px; justify-content: center; gap: 12px; font-size: 15px }
+.viewer-bar button { min-width: 42px; height: 42px; border-radius: 22px; background: #ffffff1a; font-size: 20px }
+.viewer-bar button:hover { background: #fff3 }
+.viewer-bar span { min-width: 55px; text-align: center; font-variant-numeric: tabular-nums }
+#zoom { font-size: 15px; padding-inline: 16px }
+#close { font-size: 26px }
+.canvas { display: flex; overflow: auto; height: calc(100% - 66px); padding: 10px 14px 24px }
+.canvas img { margin: auto; width: auto; max-width: 100%; max-height: 100%; cursor: zoom-in; flex: none }
+.canvas.enlarged img { max-width: none; max-height: none; min-width: min(155%, 1000px); cursor: zoom-out }
+@media (max-width: 950px) {
+  .layout { grid-template-columns: 182px 1fr; column-gap: 4% }
+  .hero { grid-template-columns: 1fr 45% }
+  .actions { gap: 16px; font-size: 14px }
+  .start { padding: 10px 18px }
+}
+@media (max-width: 800px) {
+  :root { scroll-padding-top: 76px }
+  .layout { display: block; padding-top: 0; border: 0 }
+  nav { top: 0; background: var(--paper); z-index: 1; border-block: 1px solid var(--line); margin-inline: -5vw }
+  nav strong { display: none }
+  nav ol { display: flex; overflow: auto; padding: 9px 5vw; gap: 4px; scrollbar-width: none }
+  nav a { padding: 6px 10px; white-space: nowrap; font-size: 14px }
+  nav a::before { display: none }
+  article { padding-top: 32px }
+  .hero { grid-template-columns: 1fr; gap: 26px; padding-block: 30px }
+  .hero img { border-radius: 17px }
+  .intro { max-width: none }
+  h1 { font-size: clamp(26px, 8.1vw, 46px); margin: 12px 0 }
+  .actions { margin-top: 18px }
+  header, footer { height: 62px }
+  .brand { font-size: 19px }
+  .brand img { width: 31px }
+}
+@media (max-width: 650px) {
+  nav ol { padding: 7px 3vw; gap: 0; justify-content: space-between }
+  nav a { padding: 7px 2vw }
+  nav span { display: none }
+}
+@media (max-width: 540px) {
+  body { font-size: 16px; line-height: 1.8 }
+  .home, .byline, time { font-size: 13px }
+  .actions a { gap: 6px }
+  h2 { font-size: 22px; gap: 9px; margin-bottom: 18px }
+  h3 { font-size: 19px; margin-top: 26px }
+  aside { font-size: 15px; padding: 14px 16px }
+  section { padding-bottom: 32px }
+  section + section { padding-top: 28px }
+  .pair, .split { display: block }
+  .pair figure, .split figure { width: min(100%, 320px); margin: 18px auto 0 }
+  figure img { border-radius: 9px }
+  .links { flex-direction: column; align-items: start }
+}
