@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLESS 转 Clash · WHX Share</title>
+  <meta name="description" content="在浏览器中批量转换 VLESS 链接，生成 Mihomo、sing-box 或 Xray 配置。">
+  <link rel="icon" href="/whx-share-pages/mark.svg">
+  <link rel="stylesheet" href="/whx-share-pages/style.css">
+  <script defer src="/whx-share-pages/qrcode.js"></script>
+  <script defer src="/whx-share-pages/site.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="/whx-share-pages/"><img src="/whx-share-pages/mark.svg" width="40" height="38" alt="">WHX Share</a>
+    <nav>
+      <a href="/whx-share-pages/" >首页</a>
+      <a href="/whx-share-pages/#saved" data-tab="saved">我的收藏</a>
+      <button id="about">关于</button>
+    </nav>
+    <button class="primary" data-share="/whx-share-pages/" aria-label="分享本站"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg><span>分享本站</span></button>
+  </div></header>
+  <main><link rel="stylesheet" href="./converter.css">
+  <script type="module" src="./ui.js"></script>
+  <div class="converter">
+    <section class="banner">
+      <div class="wrap">
+        <div class="topline"><a href="/whx-share-pages/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>全部分享</a>
+          <div class="actions"><button data-save="tools/vless-to-clash" aria-label="收藏VLESS 转 Clash" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/tools/vless-to-clash/" aria-label="分享VLESS 转 Clash" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+        </div>
+        <h1>VLESS 转 Clash</h1>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6"/></svg>仅在本机转换，不上传或保存链接。</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-title">
+            <h2><label for="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>节点链接</label></h2>
+            <button id="example">填入示例</button>
+          </div>
+          <textarea id="links" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="input-error"
+            placeholder="粘贴 vless:// 链接，每行一条，也可以粘贴 Base64 订阅内容"></textarea>
+          <p id="input-error" role="alert"></p>
+          <label class="caption" for="target">输出格式</label>
+          <div class="select-wrap">
+            <select id="target">
+              <option value="mihomo">Clash / Mihomo YAML</option>
+              <option value="singbox">sing-box JSON</option>
+              <option value="xray">Xray JSON</option>
+            </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <fieldset>
+            <legend class="caption">分流预设</legend>
+            <div class="presets">
+              <label><input type="radio" name="route" value="all" checked>全部通过代理</label>
+              <label><input type="radio" name="route" value="cn">中国大陆 IP 直连</label>
+            </div>
+          </fieldset>
+          <div class="control-row">
+            <button class="primary" id="convert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>开始转换</button>
+            <button id="clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>清空</button>
+          </div>
+        </section>
+        <section class="panel result" aria-labelledby="result-title">
+          <div class="panel-title">
+            <h2 id="result-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7z M14 2v6h5 M9 12h6m-6 4h4"/></svg>转换结果</h2>
+            <span id="format">YAML</span>
+          </div>
+          <div class="preview">
+            <textarea id="config" readonly spellcheck="false" aria-label="生成的配置" hidden></textarea>
+            <div id="empty-state">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M10 12l-2 2.5 2 2.5m4-5 2 2.5-2 2.5"/></svg>
+              <p>转换后，配置将显示在这里</p>
+            </div>
+          </div>
+          <p id="summary" role="status"></p>
+          <ul id="warnings" aria-label="检查结果"></ul>
+          <div class="control-row">
+            <button id="copy-config" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>复制配置</button>
+            <button id="download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>下载</button>
+            <span id="feedback" role="status"></span>
+          </div>
+        </section>
+      </div>
+      <section class="help">
+        <h2>使用说明</h2>
+        <details>
+          <summary>如何导入 Clash Verge Rev？<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>选择 Clash / Mihomo YAML，点击「开始转换」并下载文件。在 Clash Verge Rev 的「订阅」中新增本地配置（Local），选择下载的 YAML 文件，保存后启用。请使用支持 VLESS 的 Mihomo 内核。</p>
+        </details>
+        <details>
+          <summary>可以粘贴订阅地址吗？<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>请粘贴订阅返回的文本或 Base64 内容。工具只提取 VLESS 节点，逐行列出无法转换的内容。导出的配置需要手动更新。</p>
+        </details>
+        <details>
+          <summary>两种分流预设有什么区别？<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>「全部通过代理」默认使用所选节点，Xray 默认使用第一条。选择「中国大陆 IP 直连」后，局域网与中国大陆 IP 直连，其余流量走代理。sing-box 和 Xray 也会匹配中国大陆域名。启用该预设时，客户端需要地理数据，sing-box 会下载对应规则集。</p>
+        </details>
+        <details>
+          <summary>支持哪些参数？为什么有些行会跳过？<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>支持 TCP、WebSocket、gRPC、HTTPUpgrade、HTTP/2 和 XHTTP。sing-box 不支持 XHTTP，Xray 输出不接受 HTTP/2。Vision 需配合 TCP 与 TLS 或 REALITY。工具只检查配置结构，实际连接取决于服务端和客户端。</p>
+          <dl>
+            <dt>security=reality</dt><dd>pbk 与 sid 分别对应 Mihomo 的 public-key 和 short-id。</dd>
+            <dt>sni / fp / alpn</dt><dd>对应 servername、client-fingerprint 和 ALPN 列表。</dd>
+            <dt>type=ws</dt><dd>path 和 host 指定路径和 Host 请求头，ed 和 eh 用于早期数据。</dd>
+            <dt>type=grpc</dt><dd>serviceName 指定服务名，支持 gun 模式。</dd>
+            <dt>allowInsecure=1</dt><dd>关闭证书验证，转换时会提示风险。Xray 输出会跳过这一行。</dd>
+          </dl>
+        </details>
+      </section>
+    </div>
+  </div></main>
+  <footer class="wrap">© WHX Share <a href="#">回到顶部 ↑</a></footer>
+  <dialog id="share" aria-labelledby="share-title">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="share-title">分享链接</h2>
+    <div id="qr"></div><p>扫码打开，或复制链接分享</p>
+    <input aria-label="分享网址" readonly>
+    <button class="primary" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>复制链接</button>
+    <div role="status"></div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="info-title">关于 WHX Share</h2>
+    <p>这里是 WHX 的个人分享空间，收录写作笔记、生活随笔和可以直接在浏览器中使用的小工具。</p>
+    <p>点击书签图标，可以把喜欢的内容保存在当前浏览器。点击分享图标，可以复制独立链接或扫码打开。</p>
+  </dialog>
+</body></html>

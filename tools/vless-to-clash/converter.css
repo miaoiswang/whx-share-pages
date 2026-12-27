@@ -1,0 +1,144 @@
+.banner {
+  background: #faefdd url(../../coast.webp) center 40% / cover no-repeat;
+  padding: 22px 0 68px;
+}
+.banner .topline { margin-bottom: 14px; color: #324f63; font-size: 14px }
+.banner .actions button { background: #fffefaed; border-radius: 50% }
+.banner h1 { font-size: clamp(34px, 3.3vw, 50px); letter-spacing: -.03em }
+.banner p, .panel-title, .panel h2, .panel h2 label, .presets, .presets label, .control-row, .help summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.banner p { color: #3c5262; margin-top: 10px; font-size: 15px; gap: 6px }
+.banner p svg { color: #346457; width: 17px }
+.workspace {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: -32px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px 26px;
+  background: white;
+  border: 1px solid #152f471a;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px #152f4707;
+  font-size: 14px;
+}
+.converter h2 { font-size: 20px }
+.panel-title { justify-content: space-between; margin-bottom: 16px }
+.panel h2 svg { color: var(--orange); width: 21px; height: 21px }
+#example { color: #286488; padding-block: 5px }
+#example:hover { text-decoration: underline }
+.panel :disabled { cursor: default; opacity: .48; pointer-events: none }
+.panel textarea, .panel select, #empty-state {
+  display: block;
+  width: 100%;
+  border: 1px solid #dce1e5;
+  border-radius: 11px;
+  padding: 13px 15px;
+  color: var(--ink);
+  background: #fcfcfb;
+}
+.panel textarea {
+  font: 14px/1.7 Consolas, "Microsoft YaHei", monospace;
+  overflow-wrap: anywhere;
+}
+#links { resize: vertical; height: 155px; min-height: 105px; flex: 1 0 auto }
+#links::placeholder { color: #77848d; font-family: Inter, "Microsoft YaHei", sans-serif }
+.panel :is(textarea, select):focus { outline: 2px solid #42769d; outline-offset: 0 }
+.caption { display: block; font-weight: 600; font-size: 15px; margin: 18px 0 8px; padding: 0 }
+.select-wrap { position: relative }
+.select-wrap svg { pointer-events: none; position: absolute; top: 13px; right: 14px }
+.panel select { cursor: pointer; appearance: none; padding: 10px 38px 10px 14px; background: white }
+.panel fieldset { border: 0; padding: 0; min-width: 0; margin: 18px 0 0 }
+.panel legend { margin-top: 0 }
+.presets { gap: 12px }
+.presets label {
+  justify-content: center;
+  cursor: pointer;
+  flex: 1;
+  padding: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  gap: 8px;
+}
+.presets input { margin: 0; width: 16px; height: 16px; accent-color: var(--ink) }
+.presets label:has(:checked) { background: #f1f7fb; border-color: #6083a0 }
+.control-row { margin-top: 24px; flex-wrap: wrap; gap: 12px }
+.control-row button { height: 43px; padding: 0 22px; border-radius: 24px; font-size: 15px }
+.control-row button:not(.primary) { border: 1px solid #dce1e5 }
+.control-row svg { width: 17px }
+#format { background: #f0f4f7; color: #536c80; font: 600 13px/1.8 Consolas, monospace; padding: 1px 9px; border-radius: 6px }
+.preview { position: relative; flex: 1; min-height: 210px }
+#config, #empty-state {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: #f6f8fa;
+  resize: none;
+  border-color: #e5eaee;
+}
+#empty-state { display: grid; place-content: center; justify-items: center; gap: 13px; color: #687c8b }
+#empty-state svg { width: 48px; height: 48px; stroke-width: 1.3; color: #a0b2c0 }
+#feedback, #summary { color: #276650 }
+#summary:not(:empty), #input-error:not(:empty) { margin-top: 10px }
+#input-error, #warnings .error, #summary.error { color: #ab3820 }
+#warnings { padding: 0; list-style: none; margin: 0; color: #89510b; overflow: auto; max-height: 108px; overflow-wrap: anywhere }
+#warnings li { margin-top: 5px }
+.help { margin: 34px 0 58px }
+.help h2 { margin-bottom: 8px }
+.help details { border-bottom: 1px solid var(--line); padding: 15px 0 }
+.help summary { cursor: pointer; justify-content: space-between; font-weight: 500 }
+.help summary::-webkit-details-marker { display: none }
+.help [open] svg { transform: rotate(180deg) }
+.help p, .help dl { margin: 10px 0 0; color: var(--sub); line-height: 1.9; font-size: 15px }
+.help dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px }
+.help dt { color: var(--ink); font-family: Consolas, monospace }
+.help dd { margin: 0 }
+@media (min-width: 801px) and (max-height: 805px) {
+  .banner { padding: 14px 0 50px; background-position: center 36% }
+  .banner .topline { margin-bottom: 5px }
+  .banner h1 { font-size: 38px }
+  .banner p { margin-top: 6px }
+  .panel { padding-block: 18px 20px }
+  .panel-title { margin-bottom: 12px }
+  #links { height: clamp(108px, 100vh - 598px, 155px) }
+  .panel fieldset, .caption { margin-top: 12px }
+  .panel legend { margin-top: 0 }
+  .control-row { margin-top: 18px }
+}
+@media (max-width: 980px) {
+  .panel { padding: 20px }
+  .workspace { gap: 16px }
+  .presets { gap: 6px }
+}
+@media (max-width: 800px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); margin-top: -22px }
+  .banner {
+    padding: 14px 0 48px;
+    background-image: linear-gradient(90deg,#fff1dbf0, #fff1dbcf 58%, transparent 82%), url(../../coast.webp);
+    background-position: 65% center;
+  }
+  .banner .topline { margin-bottom: 8px }
+  .banner p { font-size: 13px; gap: 4px; margin-top: 6px }
+  .panel h2 { font-size: 18px }
+  .panel-title { margin-bottom: 12px }
+  .control-row { margin-top: 18px }
+  .preview:has(#config:not([hidden])) { min-height: 330px }
+  .result { scroll-margin-top: 12px }
+  .help dl { display: block }
+  .help dt { margin-top: 8px }
+}
+@media (max-width: 440px) {
+  .panel { padding: 16px }
+  .presets label { font-size: 13px; gap: 5px }
+  .control-row button { padding: 0 16px }
+  .panel textarea, .panel select { font-size: 16px }
+  #links::placeholder { font-size: 14px }
+  #config { font-size: 13px }
+}

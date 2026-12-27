@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>未找到页面 · WHX Share</title>
+  <meta name="description" content="">
+  <link rel="icon" href="/whx-share-pages/mark.svg">
+  <link rel="stylesheet" href="/whx-share-pages/style.css">
+  <script defer src="/whx-share-pages/qrcode.js"></script>
+  <script defer src="/whx-share-pages/site.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="/whx-share-pages/"><img src="/whx-share-pages/mark.svg" width="40" height="38" alt="">WHX Share</a>
+    <nav>
+      <a href="/whx-share-pages/" >首页</a>
+      <a href="/whx-share-pages/#saved" data-tab="saved">我的收藏</a>
+      <button id="about">关于</button>
+    </nav>
+    <button class="primary" data-share="/whx-share-pages/" aria-label="分享本站"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg><span>分享本站</span></button>
+  </div></header>
+  <main><div class="empty"><h1>未找到页面</h1><a href="/whx-share-pages/">返回首页</a></div></main>
+  <footer class="wrap">© WHX Share <a href="#">回到顶部 ↑</a></footer>
+  <dialog id="share" aria-labelledby="share-title">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="share-title">分享链接</h2>
+    <div id="qr"></div><p>扫码打开，或复制链接分享</p>
+    <input aria-label="分享网址" readonly>
+    <button class="primary" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>复制链接</button>
+    <div role="status"></div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="info-title">关于 WHX Share</h2>
+    <p>这里是 WHX 的个人分享空间，收录写作笔记、生活随笔和可以直接在浏览器中使用的小工具。</p>
+    <p>点击书签图标，可以把喜欢的内容保存在当前浏览器。点击分享图标，可以复制独立链接或扫码打开。</p>
+  </dialog>
+</body></html>

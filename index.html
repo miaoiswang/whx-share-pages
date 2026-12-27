@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人分享空间 · WHX Share</title>
+  <meta name="description" content="记录思考与日常，分享好用的工具和有趣的灵感。">
+  <link rel="icon" href="/whx-share-pages/mark.svg">
+  <link rel="stylesheet" href="/whx-share-pages/style.css">
+  <script defer src="/whx-share-pages/qrcode.js"></script>
+  <script defer src="/whx-share-pages/site.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="/whx-share-pages/"><img src="/whx-share-pages/mark.svg" width="40" height="38" alt="">WHX Share</a>
+    <nav>
+      <a href="/whx-share-pages/" data-tab="all">首页</a>
+      <a href="/whx-share-pages/#saved" data-tab="saved">我的收藏</a>
+      <button id="about">关于</button>
+    </nav>
+    <button class="primary" data-share="/whx-share-pages/" aria-label="分享本站"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg><span>分享本站</span></button>
+  </div></header>
+  <main><section class="hero">
+    <div class="wrap">
+      <h1>WHX 的分享空间</h1>
+      <p>记录思考与日常，分享好用的工具和有趣的灵感。</p>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索内容" placeholder="搜索工具、教程、笔记、随笔…" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+  </section>
+  <section class="wrap feed">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="内容分类">
+        <button data-filter="" aria-pressed="true">全部</button>
+        <button data-filter="工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8 8V5h8v3M3 13h18M8 12v3m8-3v3"/></svg>工具</button><button data-filter="教程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>教程</button><button data-filter="笔记"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4L19 2l3 3-9 9z"/></svg>笔记</button><button data-filter="随笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 12-12M6 18l1-7 7-7a4.3 4.3 0 0 1 6 6l-3 3h-4m2 2-3 3z"/></svg>随笔</button>
+      </div>
+      <div class="options">
+        <label class="sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M3 10h8M3 15h5M17 5v15m-4-4 4 4 4-4"/></svg><span>最新发布</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <select aria-label="排序"><option>最新发布</option><option>最早发布</option></select>
+        </label>
+        <button data-view="grid" aria-label="网格视图" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+        <button data-view="list" aria-label="列表视图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12"/></svg></button>
+      </div>
+    </div>
+    <div class="cards"><article class="card" data-category="工具">
+    <img class="cover" src="/whx-share-pages/tools/vless-to-clash/clash-cat.webp" alt="">
+    <div class="copy">
+      <div class="meta"><span data-type="工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8 8V5h8v3M3 13h18M8 12v3m8-3v3"/></svg>工具</span>
+    <time datetime="2026-12-26">2026.12.26</time></div>
+      <h2><a href="/whx-share-pages/tools/vless-to-clash/">VLESS 转 Clash</a></h2>
+      <p>在浏览器中批量转换 VLESS 链接，生成 Mihomo、sing-box 或 Xray 配置。</p>
+    </div>
+    <div class="actions"><button data-save="tools/vless-to-clash" aria-label="收藏VLESS 转 Clash" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/tools/vless-to-clash/" aria-label="分享VLESS 转 Clash" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="教程">
+    <img class="cover" src="/whx-share-pages/ip-coffee/cover.webp" alt="">
+    <div class="copy">
+      <div class="meta"><span data-type="教程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>教程</span>
+    <time datetime="2026-12-26">2026.12.26</time></div>
+      <h2><a href="/whx-share-pages/ip-coffee/">IP Coffee 图文排查指南</a></h2>
+      <p>对照评分示例，检查出口 IP、DNS 和 WebRTC 泄露、时区、语言与 IPv6 设置。</p>
+    </div>
+    <div class="actions"><button data-save="ip-coffee" aria-label="收藏IP Coffee 图文排查指南" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/ip-coffee/" aria-label="分享IP Coffee 图文排查指南" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="教程">
+    <img class="cover" src="/whx-share-pages/apple-id/cover.webp" alt="">
+    <div class="copy">
+      <div class="meta"><span data-type="教程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>教程</span>
+    <time datetime="2026-12-25">2026.12.25</time></div>
+      <h2><a href="/whx-share-pages/apple-id/">美区 Apple 账户注册指南</a></h2>
+      <p>跟着 15 张 iPhone 截图，从注册 Apple ID、验证邮箱和手机，到登录 App Store 下载应用。</p>
+    </div>
+    <div class="actions"><button data-save="apple-id" aria-label="收藏美区 Apple 账户注册指南" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/apple-id/" aria-label="分享美区 Apple 账户注册指南" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="笔记">
+    <div class="cover art-0"></div>
+    <div class="copy">
+      <div class="meta"><span data-type="笔记"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4L19 2l3 3-9 9z"/></svg>笔记</span>
+    <time datetime="2026-12-23">2026.12.23</time></div>
+      <h2><a href="/whx-share-pages/notes/three-lines/">用三行笔记，留住一个好想法</a></h2>
+      <p>记下触发点、想法和下一步，留住零散的灵感。</p>
+    </div>
+    <div class="actions"><button data-save="notes/three-lines" aria-label="收藏用三行笔记，留住一个好想法" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/notes/three-lines/" aria-label="分享用三行笔记，留住一个好想法" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="工具">
+    <div class="cover art-1"></div>
+    <div class="copy">
+      <div class="meta"><span data-type="工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8 8V5h8v3M3 13h18M8 12v3m8-3v3"/></svg>工具</span>
+    <time datetime="2026-12-23">2026.12.23</time></div>
+      <h2><a href="/whx-share-pages/tools/focus/">专注时钟</a></h2>
+      <p>选一段安静的时间，把注意力留给手头这一件事。</p>
+    </div>
+    <div class="actions"><button data-save="tools/focus" aria-label="收藏专注时钟" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/tools/focus/" aria-label="分享专注时钟" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="随笔">
+    <div class="cover art-2"></div>
+    <div class="copy">
+      <div class="meta"><span data-type="随笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 12-12M6 18l1-7 7-7a4.3 4.3 0 0 1 6 6l-3 3h-4m2 2-3 3z"/></svg>随笔</span>
+    <time datetime="2026-12-23">2026.12.23</time></div>
+      <h2><a href="/whx-share-pages/life/slow-train/">坐一趟开往夏天的慢车</a></h2>
+      <p>一扇车窗，几座青山，还有一整个下午的风。</p>
+    </div>
+    <div class="actions"><button data-save="life/slow-train" aria-label="收藏坐一趟开往夏天的慢车" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/life/slow-train/" aria-label="分享坐一趟开往夏天的慢车" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="工具">
+    <div class="cover art-3"></div>
+    <div class="copy">
+      <div class="meta"><span data-type="工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8 8V5h8v3M3 13h18M8 12v3m8-3v3"/></svg>工具</span>
+    <time datetime="2026-12-23">2026.12.23</time></div>
+      <h2><a href="/whx-share-pages/tools/palette/">从一抹颜色开始配色</a></h2>
+      <p>选一个主色，生成五种明暗色阶，点击即可复制色值。</p>
+    </div>
+    <div class="actions"><button data-save="tools/palette" aria-label="收藏从一抹颜色开始配色" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/tools/palette/" aria-label="分享从一抹颜色开始配色" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="笔记">
+    <div class="cover art-4"></div>
+    <div class="copy">
+      <div class="meta"><span data-type="笔记"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4L19 2l3 3-9 9z"/></svg>笔记</span>
+    <time datetime="2026-12-23">2026.12.23</time></div>
+      <h2><a href="/whx-share-pages/notes/sharing/">把一份长文变成好读的网页</a></h2>
+      <p>从标题到手机预览，发布前值得检查的三个细节。</p>
+    </div>
+    <div class="actions"><button data-save="notes/sharing" aria-label="收藏把一份长文变成好读的网页" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/notes/sharing/" aria-label="分享把一份长文变成好读的网页" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article><article class="card" data-category="随笔">
+    <div class="cover art-5"></div>
+    <div class="copy">
+      <div class="meta"><span data-type="随笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 12-12M6 18l1-7 7-7a4.3 4.3 0 0 1 6 6l-3 3h-4m2 2-3 3z"/></svg>随笔</span>
+    <time datetime="2026-12-23">2026.12.23</time></div>
+      <h2><a href="/whx-share-pages/life/after-dark/">等星星一颗一颗亮起来</a></h2>
+      <p>黄昏到夜晚之间，有一段很容易错过的蓝色时光。</p>
+    </div>
+    <div class="actions"><button data-save="life/after-dark" aria-label="收藏等星星一颗一颗亮起来" aria-pressed="false" title="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg></button><button data-share="/whx-share-pages/life/after-dark/" aria-label="分享等星星一颗一颗亮起来" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg></button></div>
+  </article></div>
+    <div class="empty" hidden><p role="status"></p><button class="primary">查看全部</button></div>
+  </section></main>
+  <footer class="wrap">© WHX Share <a href="#">回到顶部 ↑</a></footer>
+  <dialog id="share" aria-labelledby="share-title">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="share-title">分享链接</h2>
+    <div id="qr"></div><p>扫码打开，或复制链接分享</p>
+    <input aria-label="分享网址" readonly>
+    <button class="primary" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>复制链接</button>
+    <div role="status"></div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="info-title">关于 WHX Share</h2>
+    <p>这里是 WHX 的个人分享空间，收录写作笔记、生活随笔和可以直接在浏览器中使用的小工具。</p>
+    <p>点击书签图标，可以把喜欢的内容保存在当前浏览器。点击分享图标，可以复制独立链接或扫码打开。</p>
+  </dialog>
+</body></html>
